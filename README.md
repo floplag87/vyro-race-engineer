@@ -15,7 +15,7 @@ VYRO is an offline-first Windows desktop race engineering platform for iRacing. 
 
 ## Tests
 
-Run `python -m pytest -q`. Current local result: **11 tests passed**. Python modules also compile with `python -m compileall -q vyro tests`.
+Run `python -m pytest -q`. Current local result: **12 tests passed**. Python modules also compile with `python -m compileall -q vyro tests`.
 
 ## Windows setup
 
