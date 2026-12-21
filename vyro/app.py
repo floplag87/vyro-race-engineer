@@ -22,7 +22,7 @@ class MainWindow(QMainWindow):
         root=QWidget(); self.setCentralWidget(root); outer=QVBoxLayout(root)
         head=QHBoxLayout(); logo=QLabel("<span style='color:#ff812b'>VYRO</span> <span style='font-size:13px'>RACE ENGINEERING</span>"); logo.setTextFormat(Qt.RichText); logo.setStyleSheet('font-size:29px;font-weight:900'); head.addWidget(logo); head.addStretch(); self.status=QLabel('● SIMULATED TELEMETRY'); self.status.setStyleSheet('color:#65d995;font-weight:700'); head.addWidget(self.status); outer.addLayout(head)
         self.session=QLabel('Synthetic session for development and testing'); self.session.setObjectName('muted'); outer.addWidget(self.session)
-        grid=QGridLayout(); self.metrics={k:Metric(v) for k,v in [('speed','Speed'),('gear','Gear'),('rpm','RPM'),('fuel','Fuel'),('lap','Lap'),('position','Position'),('pace','Average pace'),('consistency','Consistency'),('fuel_laps','Fuel laps')]}
+        grid=QGridLayout(); self.metrics={k:Metric(v) for k,v in [('speed','Speed'),('gear','Gear'),('rpm','RPM'),('fuel','Fuel'),('lap','Lap'),('position','Position'),('pace','Average pace'),('consistency','Consistency'),('fuel_laps','Fuel laps'),('fuel_finish','Fuel to finish'),('fuel_shortfall','Fuel shortfall')]}
         for i,m in enumerate(self.metrics.values()): grid.addWidget(m,i//3,i%3)
         outer.addLayout(grid)
         bottom=QGridLayout(); w=QGroupBox('WEATHER INTELLIGENCE'); wl=QVBoxLayout(w); self.weather_text=QLabel('Waiting for simulator conditions'); self.weather_text.setWordWrap(True); wl.addWidget(self.weather_text); bottom.addWidget(w,0,0)
@@ -48,7 +48,12 @@ class MainWindow(QMainWindow):
     def tick(self):
         frame=self.telemetry.read_frame() if hasattr(self.telemetry,'read_frame') else None; s=frame.player if frame is not None else self.telemetry.read(); m=self.intel.update(s); self.current_frame=frame; self.current_snapshot=s; self.current_metrics=m
         self.session.setText(f'{s.session_name} | {s.track_name} | {s.car_name}')
-        vals={'speed':f'{s.speed_kph:.0f} km/h' if s.speed_kph is not None else '—','gear':s.gear,'rpm':f'{s.rpm:,}' if s.rpm is not None else '—','fuel':f'{s.fuel_liters:.1f} L' if s.fuel_liters is not None else '—','lap':s.lap,'position':s.position,'pace':f'{m.average_lap_seconds:.2f} s' if m.average_lap_seconds else 'Collecting','consistency':f'±{m.consistency_seconds:.2f} s' if m.consistency_seconds is not None else 'Collecting','fuel_laps':f'{m.fuel_laps_remaining:.1f}' if m.fuel_laps_remaining is not None else 'Collecting'}
+        vals={'speed':f'{s.speed_kph:.0f} km/h' if s.speed_kph is not None else '—','gear':s.gear,'rpm':f'{s.rpm:,}' if s.rpm is not None else '—','fuel':f'{s.fuel_liters:.1f} L' if s.fuel_liters is not None else '—','lap':s.lap,'position':s.position,'pace':f'{m.average_lap_seconds:.2f} s' if m.average_lap_seconds else 'Collecting','consistency':f'±{m.consistency_seconds:.2f} s' if m.consistency_seconds is not None else 'Collecting','fuel_laps':f'{m.fuel_laps_remaining:.1f}' if m.fuel_laps_remaining is not None else 'Collecting','fuel_finish':'—','fuel_shortfall':'—'}
+        if s.lap is not None and s.total_laps is not None and m.fuel_per_lap is not None and s.fuel_liters is not None:
+            required=max(0,s.total_laps-s.lap)*m.fuel_per_lap
+            shortfall=max(0.0,required-s.fuel_liters)
+            vals['fuel_finish']=f'{required:.1f} L'
+            vals['fuel_shortfall']=f'{shortfall:.1f} L' if shortfall>0.05 else 'None modeled'
         for k,v in vals.items(): self.metrics[k].value.setText(str(v if v is not None else '—'))
         b=self.weather.evaluate(s); self.weather_text.setText(f'{b.summary}\nAmbient: {b.ambient} | Track: {b.track}\nRain: {b.rain}\n{b.note}')
         if frame is not None:
