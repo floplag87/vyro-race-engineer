@@ -15,14 +15,15 @@ Initial desktop shell, simulated telemetry, dashboard, first-pass pace/fuel/weat
 - Named Bruno questions route to deterministic spotter calls.
 - Named Gustavo questions can query pace, nearest car ahead/behind, fuel range, position and current simulator weather.
 - Added tests for relative answers and unavailable fuel data.
-- Current automated suite: 12 passing tests.
+- Current automated suite at milestone completion: 12 passing tests.
 
-## Next milestone — 0.6.0: Strategy and race-state reliability
-- Fix and test lap-boundary, fuel-reserve and refueling edge cases.
-- Add explicit fuel-to-finish and pit-window recommendations with assumptions.
-- Improve relative gap/pace trend calculations and class-aware filtering.
-- Add repeatable scenario controls (dry, rain, overlap, pit traffic, fuel-critical).
-- Add telemetry recording/replay fixtures for regression tests.
+## Active milestone — 0.6.0: Strategy and race-state reliability
+- [x] Add explicit fuel-to-finish, fuel-shortfall and pit-window calculations with assumptions.
+- [x] Test fuel-reserve boundaries, zero-fuel behavior and invalid numeric inputs.
+- [ ] Validate refueling and lap-boundary semantics against recorded iRacing sessions.
+- [ ] Improve relative gap/pace trend calculations and class-aware filtering.
+- [ ] Add repeatable scenario controls (dry, rain, overlap, pit traffic, fuel-critical).
+- [ ] Add telemetry recording/replay fixtures for regression tests.
 
 ## Later milestones
 1. Live iRacing SDK validation and normalized session/class/driver data.
@@ -35,5 +36,5 @@ Initial desktop shell, simulated telemetry, dashboard, first-pass pace/fuel/weat
 - Safety spotter logic remains deterministic and higher priority than conversational AI.
 - Never invent unavailable telemetry or weather forecasts.
 - Keep quantitative calculations deterministic where possible and show assumptions/uncertainty.
-- Support AMD, NVIDIA and CPU-only hardware; avoid CUDA-only dependencies.
+- Support AMD, NVIDIA and CPU-only systems; avoid CUDA-only assumptions.
 - Simulation data is for software testing, not real race-performance validation.
