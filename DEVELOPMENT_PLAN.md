@@ -1,44 +1,39 @@
 # VYRO Development Plan
 
-## Baseline: 0.3.0
-Prototype shell, simulated telemetry, dashboard, initial pace/fuel/weather/strategy calculations, crew identity routing and four passing automated tests. Live iRacing testing remains outstanding.
+## Completed baseline — 0.3.0
+Initial desktop shell, simulated telemetry, dashboard, first-pass pace/fuel/weather/strategy calculations, crew identities and four passing tests.
 
-## Milestone 1 — Telemetry foundation
-- Validate SDK connection, variable names, units and update rates.
-- Identify session, track/configuration, car, class and driver.
-- Normalize telemetry into shared models.
-- Add SQLite session storage and telemetry recording/replay.
-- Keep simulator mode available for development without iRacing.
+## Completed milestone — 0.4.0: Simulated race environment
+- Five synthetic competitors across GT3, LMP2 and GT4.
+- Evolving relative gaps and pace differences.
+- Pit activity, fuel use and weather/wetness transitions.
+- Repeatable left/right overlap windows.
+- Deterministic spotter event priority.
+- Dashboard competitor and spotter display.
 
-## Milestone 2 — Deterministic race engineer
-- Relative gaps, nearby cars, position battles and multiclass traffic.
-- Safety spotter states: left, right, overlap and clear.
-- Fuel consumption, remaining laps and pit-window calculations.
-- Pace trends, incidents and race progress.
-- Unit tests for boundaries, missing data and noisy telemetry.
+## Completed milestone — 0.5.0: Deterministic crew intelligence
+- Named Bruno questions route to deterministic spotter calls.
+- Named Gustavo questions can query pace, nearest car ahead/behind, fuel range, position and current simulator weather.
+- Added tests for relative answers and unavailable fuel data.
+- Current automated suite: 11 passing tests.
 
-## Milestone 3 — Local AI and voice
-- Local inference with AMD/NVIDIA/CPU runtime selection.
-- Offline speech recognition and TTS.
-- Independently configured Bruno and Gustavo voices/personas.
-- Name-addressed question routing and pronunciation support.
-- Keep spotter safety calls deterministic and higher priority than conversation.
+## Next milestone — 0.6.0: Strategy and race-state reliability
+- Fix and test lap-boundary, fuel-reserve and refueling edge cases.
+- Add explicit fuel-to-finish and pit-window recommendations with assumptions.
+- Improve relative gap/pace trend calculations and class-aware filtering.
+- Add repeatable scenario controls (dry, rain, overlap, pit traffic, fuel-critical).
+- Add telemetry recording/replay fixtures for regression tests.
 
-## Milestone 4 — Overlay Studio
-- Customizable widgets and layouts.
-- Resolution scaling, transparency and visibility controls.
-- Separate driver and broadcast/OBS output.
-- Offline local browser-source server.
+## Later milestones
+1. Live iRacing SDK validation and normalized session/class/driver data.
+2. Offline AI conversation, local STT and TTS; separate Bruno/Gustavo voices and pronunciations.
+3. Overlay Studio with separate driver and OBS outputs.
+4. Performance Lab with condition-matched session history.
+5. Driver & Team Hub, local-network/manual sharing, Windows packaging and compatibility testing.
 
-## Milestone 5 — Performance Lab
-- Session history, clean-lap pace, sectors, consistency and race execution.
-- Matching-condition comparisons and transparent scoring.
-- Account for traffic and external incidents.
-
-## Milestone 6 — Driver & Team Hub and release
-- Driver profiles and optional team sharing.
-- Local-network sync plus manual export/import.
-- Windows installer, logging, recovery and hardware compatibility tests.
-
-## Immediate simulated telemetry work
-Before live testing is available, expand the simulator with multiple competitors of differing pace, relative gaps, overlap scenarios, multiclass traffic, pit stops and pit loss, variable fuel consumption, weather/wetness transitions and rival pit-window behavior. Use repeatable scenario fixtures to test the spotter and engineer.
+## Guardrails
+- Safety spotter logic remains deterministic and higher priority than conversational AI.
+- Never invent unavailable telemetry or weather forecasts.
+- Keep quantitative calculations deterministic where possible and show assumptions/uncertainty.
+- Support AMD, NVIDIA and CPU-only hardware; avoid CUDA-only dependencies.
+- Simulation data is for software testing, not real race-performance validation.
