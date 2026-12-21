@@ -15,7 +15,7 @@ Initial desktop shell, simulated telemetry, dashboard, first-pass pace/fuel/weat
 - Named Bruno questions route to deterministic spotter calls.
 - Named Gustavo questions can query pace, nearest car ahead/behind, fuel range, position and current simulator weather.
 - Added tests for relative answers and unavailable fuel data.
-- Current automated suite: 11 passing tests.
+- Current automated suite: 12 passing tests.
 
 ## Next milestone — 0.6.0: Strategy and race-state reliability
 - Fix and test lap-boundary, fuel-reserve and refueling edge cases.
