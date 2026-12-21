@@ -10,7 +10,7 @@ from vyro.engineering.spotter import DeterministicSpotter
 from vyro.engineering.race_engineer import RaceEngineer
 from vyro.voice.crew import CrewProfile,CrewRouter
 from vyro.voice.speaker import Speaker
-STYLE='''QMainWindow,QWidget{background:#101317;color:#e9edf2;font-family:Segoe UI} QLabel#muted{color:#8b96a5;font-size:11px} QLabel#value{font-size:22px;font-weight:700} QFrame#panel,QGroupBox{background:#191f26;border:1px solid #2b333d;border-radius:9px;margin-top:7px;padding:8px} QPushButton{background:#ff812b;color:#101317;border:0;padding:9px 14px;border-radius:6px;font-weight:700} QLineEdit{background:#202832;border:1px solid #3a4653;padding:7px;border-radius:5px}'''
+STYLE='''QMainWindow,QWidget{background:#0D1B2A;color:#F8FAFC;font-family:Segoe UI} QLabel#muted{color:#AAB7C5;font-size:11px} QLabel#value{font-size:22px;font-weight:700;color:#F8FAFC} QFrame#panel,QGroupBox{background:#142334;border:1px solid #2B3D50;border-radius:8px;margin-top:7px;padding:8px} QPushButton{background:#E10600;color:#F8FAFC;border:0;padding:9px 14px;border-radius:5px;font-weight:700} QPushButton:hover{background:#B80500} QLineEdit{background:#0A1420;color:#F8FAFC;border:1px solid #2B3D50;padding:7px;border-radius:5px} QCheckBox{color:#D9DDE3}'''
 class Metric(QFrame):
     def __init__(self,title):
         super().__init__(); self.setObjectName('panel'); l=QVBoxLayout(self); c=QLabel(title.upper()); c.setObjectName('muted'); self.value=QLabel('—'); self.value.setObjectName('value'); l.addWidget(c); l.addWidget(self.value)
@@ -20,7 +20,7 @@ class MainWindow(QMainWindow):
         self.telemetry=SimulatedTelemetry() if SETTINGS.simulated_telemetry else IRacingTelemetry(); self.intel=TelemetryIntelligence(); self.weather=WeatherEngine(); self.spotter_engine=DeterministicSpotter(); self.race_engineer=RaceEngineer(); self.current_frame=None; self.current_metrics=None; self.speaker=Speaker(SETTINGS.voice_enabled,SETTINGS.voice_rate)
         self.profile=CrewProfile(); self.router=CrewRouter(self.profile)
         root=QWidget(); self.setCentralWidget(root); outer=QVBoxLayout(root)
-        head=QHBoxLayout(); logo=QLabel("<span style='color:#ff812b'>VYRO</span> <span style='font-size:13px'>RACE ENGINEERING</span>"); logo.setTextFormat(Qt.RichText); logo.setStyleSheet('font-size:29px;font-weight:900'); head.addWidget(logo); head.addStretch(); self.status=QLabel('● SIMULATED TELEMETRY'); self.status.setStyleSheet('color:#65d995;font-weight:700'); head.addWidget(self.status); outer.addLayout(head)
+        head=QHBoxLayout(); logo=QLabel("<span style='color:#E10600'>VYRO</span> <span style='font-size:13px;letter-spacing:3px'>RACE ENGINEER</span>"); logo.setTextFormat(Qt.RichText); logo.setStyleSheet('font-size:29px;font-weight:900'); head.addWidget(logo); head.addStretch(); self.status=QLabel('● SIMULATED TELEMETRY'); self.status.setStyleSheet('color:#65d995;font-weight:700'); head.addWidget(self.status); outer.addLayout(head)
         self.session=QLabel('Synthetic session for development and testing'); self.session.setObjectName('muted'); outer.addWidget(self.session)
         grid=QGridLayout(); self.metrics={k:Metric(v) for k,v in [('speed','Speed'),('gear','Gear'),('rpm','RPM'),('fuel','Fuel'),('lap','Lap'),('position','Position'),('pace','Average pace'),('consistency','Consistency'),('fuel_laps','Fuel laps'),('fuel_finish','Fuel to finish'),('fuel_shortfall','Fuel shortfall')]}
         for i,m in enumerate(self.metrics.values()): grid.addWidget(m,i//3,i%3)
