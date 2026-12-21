@@ -19,3 +19,8 @@ def test_answers_pace_with_relative_context():
 def test_does_not_invent_fuel_range():
     m=TelemetryMetrics(None,None,None,None,None,0)
     assert "not established" in RaceEngineer().answer("fuel remaining?",TelemetrySnapshot(),m,[])
+
+
+def test_pace_labels_behind_car_correctly():
+    answer=RaceEngineer().answer("how is my pace?",TelemetrySnapshot(),metrics(),cars())
+    assert "car behind is 1.2 seconds back and is 1.00 seconds slower" in answer
