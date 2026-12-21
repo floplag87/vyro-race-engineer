@@ -43,3 +43,7 @@ The dashboard defaults to simulated mode. Dependency installation requires packa
 ## Architecture principles
 
 Support AMD, NVIDIA and CPU-only systems without CUDA-only assumptions. Keep safety spotter calls independent of LLM/STT latency. Store data locally and make team sharing optional.
+
+## Brand identity
+
+VYRO uses a clean motorsport-engineering identity built around VYRO Navy (`#0D1B2A`), VYRO Red (`#E10600`), VYRO Gray (`#D9DDE3`) and VYRO White (`#F8FAFC`). The desktop dashboard uses the dark navy/red theme. Reusable SVG logo variants and usage rules are in [BRAND_GUIDE.md](BRAND_GUIDE.md) and [assets/branding](assets/branding/).
